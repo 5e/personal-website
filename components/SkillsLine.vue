@@ -1,10 +1,10 @@
 <template>
-  <p class="skills-line">
-    <template v-for="(item, i) in items" :key="item.text">
-      <span>{{ item.text }} <span class="yr mono">{{ years(item.yearStarted) }}y</span></span>
-      <span v-if="i < items.length - 1" class="sep">·</span>
-    </template>
-  </p>
+  <dl class="skills">
+    <div v-for="item in items" :key="item.text">
+      <dt>{{ item.text }}</dt>
+      <dd class="mono">{{ years(item.yearStarted) }}y</dd>
+    </div>
+  </dl>
 </template>
 
 <script setup>
@@ -28,20 +28,23 @@ function years(input) {
 </script>
 
 <style scoped>
-  .skills-line {
-    font-size: 0.96rem;
-    line-height: 2;
-    color: var(--ink-soft);
-    margin: 0;
-    padding-top: 1.05rem;
-    border-top: 1px solid var(--rule);
-  }
-  .yr {
-    color: var(--ink-faint);
-    font-size: 0.78rem;
-  }
-  .sep {
-    color: var(--rule);
-    margin: 0 0.55em;
-  }
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr));
+  gap: 16px 28px;
+  margin: 0;
+  padding-block: 18px;
+  font-size: 14px;
+}
+.skills div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+}
+dd {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
 </style>

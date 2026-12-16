@@ -1,21 +1,21 @@
 <template>
-  <div class="proj" ref="rowEl">
-    <a class="name" :href="href" target="_blank" rel="noopener"
-      >{{ name }}<span class="arrow">↗</span></a
-    >
-    <p>
+  <a class="proj" ref="rowEl" :href="href" target="_blank" rel="noopener">
+    <span class="name">{{ name }}</span>
+    <ExternalArrow />
+    <span class="description">
       {{ description }}
       <template v-if="count !== null">
         {{ countPrefix }} <span class="count mono">{{ formattedCount }}+</span>
         {{ countSuffix }}
       </template>
-    </p>
-  </div>
+    </span>
+  </a>
 </template>
 
 <script setup>
 const props = defineProps({
   name: { type: String, required: true },
+  icon: String,
   href: { type: String, required: true },
   description: { type: String, required: true },
   count: { type: Number, default: null },
@@ -86,49 +86,35 @@ const formattedCount = computed(() =>
 
 <style scoped>
 .proj {
-  display: flex;
-  justify-content: space-between;
-  gap: 1.4rem;
-  padding: 1.05rem 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding-block: 16px;
+}
+.proj + .proj {
   border-top: 1px solid var(--rule);
-  align-items: baseline;
-  flex-wrap: wrap;
 }
 .name {
-  font-size: 0.98rem;
-  font-weight: 600;
-  color: var(--ink);
+  font-weight: 570;
 }
-.name:hover {
-  color: var(--accent);
-}
-.arrow {
-  display: inline-block;
-  transition: transform 0.18s ease;
-  margin-left: 0.15em;
-  color: var(--ink-faint);
-}
-.name:hover .arrow {
-  transform: translate(2px, -2px);
-  color: var(--accent);
-}
-p {
+.proj svg {
   margin: 0;
-  font-size: 0.84rem;
-  color: var(--ink-faint);
-  max-width: 22em;
-  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.proj:hover .name, .proj:hover svg {
+  color: var(--accent);
+}
+.description {
+  grid-column: 1 / -1;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  text-wrap: pretty;
 }
 .count {
-  color: var(--ink-soft);
+  font-size: 0.94em;
   font-weight: 600;
-}
-@media (max-width: 560px) {
-  .proj {
-    flex-direction: column;
-  }
-  p {
-    max-width: none;
-  }
+  white-space: nowrap;
 }
 </style>

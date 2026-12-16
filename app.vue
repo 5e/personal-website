@@ -2,63 +2,29 @@
   <NuxtLayout>
     <NuxtPage />
   </NuxtLayout>
-  <ThemeToggle class="global-toggle" />
 </template>
 
 <style>
-  .global-toggle {
-    position: fixed;
-    top: 1.5rem;
-    right: 1.5rem;
-    z-index: 50;
-    background: var(--bg);
+  @font-face {
+    font-family: Inter;
+    src: url("/fonts/inter.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
   }
 
   :root {
-    --bg: #faf9f6;
-    --surface: #f1efe9;
-    --ink: #1c1c1a;
-    --ink-soft: #63615a;
-    --ink-faint: #9d9b91;
-    --accent: #3f6659;
-    --accent-soft: #5c8577;
-    --rule: #e3e0d5;
+    --bg: #f8faf9;
+    --surface: #edf3ef;
+    --ink: #15251f;
+    --ink-soft: color-mix(in srgb, var(--ink) 65%, var(--bg));
+    --ink-faint: #5e7169;
+    --accent: #216e50;
+    --rule: #dce5df;
+    --track: #cbd6d0;
+    --marker: #b5c4bc;
+    --current: #24895d;
+    --halo: #dceee3;
     color-scheme: light;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #131413;
-      --surface: #1a1b19;
-      --ink: #eceae4;
-      --ink-soft: #a3a199;
-      --ink-faint: #6a6862;
-      --accent: #7fada0;
-      --accent-soft: #6b9689;
-      --rule: #282925;
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="light"] {
-    --bg: #faf9f6;
-    --surface: #f1efe9;
-    --ink: #1c1c1a;
-    --ink-soft: #63615a;
-    --ink-faint: #9d9b91;
-    --accent: #3f6659;
-    --accent-soft: #5c8577;
-    --rule: #e3e0d5;
-    color-scheme: light;
-  }
-  :root[data-theme="dark"] {
-    --bg: #131413;
-    --surface: #1a1b19;
-    --ink: #eceae4;
-    --ink-soft: #a3a199;
-    --ink-faint: #6a6862;
-    --accent: #7fada0;
-    --accent-soft: #6b9689;
-    --rule: #282925;
-    color-scheme: dark;
   }
 
   * {
@@ -72,15 +38,29 @@
   body {
     background: var(--bg);
     color: var(--ink);
-    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
+    font: 450 16px/1.5 Inter, Arial, sans-serif;
+    letter-spacing: -0.025em;
     scroll-behavior: smooth;
-    transition: background 0.25s ease, color 0.25s ease;
   }
   @media (prefers-reduced-motion: reduce) {
     body {
       scroll-behavior: auto;
     }
+  }
+
+  button {
+    background: none;
+    border: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    padding: 0;
+    cursor: pointer;
+    text-align: inherit;
+  }
+
+  body:has(dialog[open]) {
+    overflow: hidden;
   }
 
   a {

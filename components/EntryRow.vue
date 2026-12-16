@@ -1,19 +1,21 @@
 <template>
-  <div class="entry">
-    <div class="entry-top">
-      <h3>
-        <a v-if="headingHref" class="entry-link" :href="headingHref" target="_blank" rel="noopener">{{ heading }}</a>
-        <template v-else>{{ heading }}</template>
-      </h3>
+  <article class="entry">
+    <h3>
+      <a v-if="headingHref" :href="headingHref" target="_blank" rel="noopener">
+        {{ heading }}<ExternalArrow />
+      </a>
+      <template v-else>{{ heading }}</template>
+    </h3>
+    <div class="meta">
+      <a v-if="orgHref" :href="orgHref" target="_blank" rel="noopener">
+        {{ org }}<ExternalArrow />
+      </a>
+      <span v-else>{{ org }}</span>
       <span v-if="period" class="period mono">{{ period }}</span>
     </div>
-    <div v-if="org" class="org">
-      <a v-if="orgHref" class="link" :href="orgHref" target="_blank" rel="noopener">{{ org }}</a>
-      <template v-else>{{ org }}</template>
-    </div>
-    <p v-if="description" class="desc">{{ description }}</p>
-    <div v-if="tags && tags.length" class="stack">{{ tags.join(" · ") }}</div>
-  </div>
+    <p v-if="description">{{ description }}</p>
+    <div v-if="tags?.length" class="stack">{{ tags.join(" · ") }}</div>
+  </article>
 </template>
 
 <script setup>
@@ -29,60 +31,50 @@ defineProps({
 </script>
 
 <style scoped>
-  .entry {
-    padding: 1.3rem 0;
-    border-top: 1px solid var(--rule);
-  }
-  .entry-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-  h3 {
-    margin: 0;
-    font-size: 1.02rem;
-    font-weight: 600;
-    letter-spacing: -0.005em;
-  }
-  .entry-link {
-    border-bottom: 1px solid var(--rule);
-    transition: color 0.2s ease, border-color 0.2s ease;
-  }
-  .entry-link:hover {
-    color: var(--accent);
-    border-color: var(--accent);
-  }
-  .period {
-    font-size: 0.78rem;
-    color: var(--ink-faint);
-    white-space: nowrap;
-  }
-  .org {
-    margin-top: 0.25rem;
-    font-size: 0.88rem;
-    color: var(--ink-soft);
-  }
-  .org .link {
-    color: var(--ink-soft);
-    border-bottom: 1px solid var(--rule);
-    transition: color 0.2s ease, border-color 0.2s ease;
-  }
-  .org .link:hover {
-    color: var(--accent);
-    border-color: var(--accent);
-  }
-  .desc {
-    margin: 0.65rem 0 0;
-    font-size: 0.9rem;
-    line-height: 1.65;
-    color: var(--ink-soft);
-    max-width: 32em;
-  }
-  .stack {
-    margin-top: 0.6rem;
-    font-size: 0.78rem;
-    color: var(--ink-faint);
-  }
+.entry {
+  padding-block: 18px;
+}
+.entry + .entry {
+  border-top: 1px solid var(--rule);
+}
+h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 570;
+  text-wrap: balance;
+}
+.meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+a {
+  color: var(--accent);
+  width: fit-content;
+}
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.period {
+  font-size: 12px;
+  white-space: nowrap;
+}
+p {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+.stack {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--ink-faint);
+  text-wrap: pretty;
+}
 </style>
