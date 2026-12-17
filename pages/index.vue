@@ -188,6 +188,20 @@ const educationExperience = [
 
 const projects = [
   {
+    name: "oneu.se",
+    icon: "oneuse",
+    href: "https://e5510369.oneu-se.pages.dev/",
+    description:
+      "Share passwords, API keys or private notes with end-to-end encryption. The decryption key stays in the one-time link, so only you and whoever opens it can read the message.",
+  },
+  {
+    name: "Mergency",
+    icon: "mergency",
+    href: "https://mergency.app",
+    description:
+      "Mergency sends GitHub review requests straight to your Slack DMs. A daily digest shows which pull requests still need your review and where teammates have asked you to make changes.",
+  },
+  {
     name: "HWiNFO Reader",
     icon: "meter",
     href: "https://github.com/5e/streamdeck-hwinfo-plugin",
