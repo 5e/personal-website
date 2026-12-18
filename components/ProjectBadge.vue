@@ -1,8 +1,9 @@
 <template>
   <span :class="icon" aria-hidden="true">
-    <svg v-if="icon === 'oneuse'" width="24" height="24" viewBox="0 0 32 32" fill="none">
-      <path d="M8 9L14 16L8 23" stroke="#39ff88" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" />
-      <rect x="17" y="20" width="8" height="2.5" fill="#e7e4d8" />
+    <svg v-if="icon === 'oneuse'" width="18" height="18" viewBox="0 0 64 64" fill="none">
+      <path fill="#242243" fill-rule="evenodd" d="M4 8H21V37Q21 46 32 46H47L34 59H28Q4 59 4 36Z"/>
+      <path fill="#423c98" fill-rule="evenodd" d="M25 20L44 5H60V36Q60 59 33 59H28Q43 54 43 37V20Z"/>
+      <path fill="#a6a2ed" fill-rule="evenodd" d="M25 20L43 20V35Z"/>
     </svg>
     <svg
       v-else
@@ -36,7 +37,7 @@ span {
   color: white;
   box-shadow: inset 0 0 0 1px #0001, inset 0 2px 3px #fff5, 0 2px 3px #15192212;
 }
-.oneuse { background: linear-gradient(155deg, #383d33, #0a0b09); }
+.oneuse { background: linear-gradient(155deg, #d1d0fa, #aca9e8); }
 .mergency {
   background: linear-gradient(155deg, #40547e, #16213c);
   color: #fcfaf8;
