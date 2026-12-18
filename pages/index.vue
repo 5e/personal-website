@@ -2,12 +2,8 @@
   <main>
     <header>
       <div class="identity">
-        <button
-          class="portrait"
-          aria-label="View full portrait of Dominik Pawlowski"
-          aria-haspopup="dialog"
-          @click="photo.showModal()"
-        ></button>
+        <button class="portrait" aria-label="View full portrait of Dominik Pawlowski" aria-haspopup="dialog"
+          @click="photo.showModal()"></button>
         <h1>Dominik Pawlowski</h1>
         <p>Full Stack Developer<span class="separator"> · </span><span class="stack">.NET &amp; Vue.js</span></p>
       </div>
@@ -24,13 +20,8 @@
           </h2>
           <p v-if="event.summary">{{ event.summary }}</p>
           <template v-else>
-            <button
-              v-for="project in featuredProjects"
-              :key="project.href"
-              class="project"
-              aria-haspopup="dialog"
-              @click="openPanel('projects', project)"
-            >
+            <button v-for="project in featuredProjects" :key="project.href" class="project" aria-haspopup="dialog"
+              @click="openPanel('projects', project)">
               <ProjectBadge :icon="project.icon" />
               {{ project.name }}
               <ExternalArrow />
@@ -88,13 +79,12 @@
         <div v-show="active === 'education'">
           <EntryRow v-for="item in educationExperience" :key="item.heading" v-bind="item" />
         </div>
-        <div v-show="active === 'skills'"><SkillsLine /></div>
+        <div v-show="active === 'skills'">
+          <SkillsLine />
+        </div>
         <div v-show="active === 'projects'">
-          <ProjectRow
-            v-for="project in selectedProject ? [selectedProject] : projects"
-            :key="project.href"
-            v-bind="project"
-          />
+          <ProjectRow v-for="project in selectedProject ? [selectedProject] : projects" :key="project.href"
+            v-bind="project" />
           <button v-if="selectedProject" class="all-projects" @click="selectedProject = null">
             View all projects
           </button>
@@ -190,7 +180,7 @@ const projects = [
   {
     name: "oneu.se",
     icon: "oneuse",
-    href: "https://e5510369.oneu-se.pages.dev/",
+    href: "https://oneu-se.pages.dev/",
     description:
       "Share passwords, API keys or private notes with end-to-end encryption. The decryption key stays in the one-time link, so only you and whoever opens it can read the message.",
   },
@@ -281,15 +271,20 @@ main {
   margin-inline: auto;
   padding-block: clamp(46px, 8vh, 100px) 5rem;
 }
-header, footer {
+
+header,
+footer {
   margin-left: calc(var(--label-width) + var(--indent) + 1px);
 }
+
 header {
   margin-bottom: 54px;
 }
+
 .identity {
   position: relative;
 }
+
 .portrait {
   cursor: zoom-in;
   position: absolute;
@@ -304,9 +299,12 @@ header {
   outline: 1px solid var(--rule);
   outline-offset: 3px;
 }
-.portrait:hover, .portrait:focus-visible {
+
+.portrait:hover,
+.portrait:focus-visible {
   outline: 2px solid var(--accent);
 }
+
 h1 {
   font-size: 25px;
   line-height: 1.17;
@@ -314,41 +312,50 @@ h1 {
   font-weight: 600;
   margin: 0;
 }
+
 h2 {
   font-size: 17px;
   font-weight: 570;
   margin: 0;
 }
+
 p {
   margin: 6px 0 0;
   color: var(--ink-soft);
 }
+
 header p {
   margin-top: 4px;
   text-wrap: balance;
 }
+
 ol {
   margin: 0;
   padding: 0;
   list-style: none;
 }
+
 li {
   display: grid;
   grid-template-columns: var(--label-width) minmax(0, 1fr);
 }
+
 .label {
   padding-top: 5px;
   font: 13px "SFMono-Regular", Menlo, monospace;
   color: var(--ink-soft);
 }
+
 .milestone {
   position: relative;
   padding: 0 0 38px var(--indent);
   border-left: 1px solid var(--track);
 }
+
 li:last-child .milestone {
   border-color: transparent;
 }
+
 .milestone::before {
   content: "";
   position: absolute;
@@ -360,10 +367,12 @@ li:last-child .milestone {
   background: var(--marker);
   box-shadow: 0 0 0 5px var(--bg);
 }
+
 li:first-child .milestone::before {
   background: var(--current);
   box-shadow: 0 0 0 5px var(--halo);
 }
+
 .project {
   display: grid;
   grid-template-columns: 24px minmax(0, 1fr) 12px;
@@ -373,20 +382,24 @@ li:first-child .milestone::before {
   margin-top: 14px;
   font-size: 15px;
 }
+
 .project svg {
   flex: none;
   color: var(--ink-soft);
   margin: 0;
   width: 12px;
 }
+
 .tools {
   display: flex;
   align-items: center;
   gap: 20px;
 }
+
 button:hover {
   color: var(--accent);
 }
+
 dialog {
   background: var(--bg);
   color: var(--ink);
@@ -398,10 +411,12 @@ dialog {
   padding: 0;
   box-shadow: 0 20px 120px #0003;
 }
+
 dialog::backdrop {
   background: #11131a66;
   backdrop-filter: blur(6px);
 }
+
 .photo {
   width: min(92vw, 69dvh, 2160px);
   max-width: none;
@@ -410,9 +425,11 @@ dialog::backdrop {
   border-radius: 18px;
   overflow: hidden;
 }
+
 .photo::backdrop {
   background: #0b1713b3;
 }
+
 .photo .close {
   position: absolute;
   top: 12px;
@@ -420,18 +437,23 @@ dialog::backdrop {
   width: 40px;
   height: 40px;
 }
-.photo a, .photo img {
+
+.photo a,
+.photo img {
   display: block;
   width: 100%;
   height: auto;
   cursor: zoom-in;
 }
+
 .photo a:focus-visible {
   outline-offset: -4px;
 }
+
 .panel {
   padding: 0 clamp(18px, 5vw, 28px) 6px;
 }
+
 .panel-header {
   display: flex;
   align-items: center;
@@ -443,10 +465,12 @@ dialog::backdrop {
   z-index: 1;
   background: var(--bg);
 }
+
 .panel-header h2 {
   font-size: 23px;
   letter-spacing: -0.04em;
 }
+
 .close {
   display: grid;
   place-items: center;
@@ -455,40 +479,65 @@ dialog::backdrop {
   width: 34px;
   height: 34px;
 }
+
 .about {
   padding-block: 18px;
 }
+
 .about p {
   font-size: 15px;
   line-height: 1.65;
   margin: 0;
   text-wrap: pretty;
 }
-.about p + p {
+
+.about p+p {
   margin-top: 14px;
 }
+
 .all-projects {
   margin-bottom: 14px;
   font-weight: 520;
   font-size: 14px;
   color: var(--accent);
 }
+
 @media (max-width: 570px) {
   main {
     --label-width: 58px;
     --indent: 20px;
   }
+
   .portrait {
     width: 50px;
     right: calc(100% + 16px);
   }
-  h1 { font-size: clamp(21px, 6.6vw, 25px); }
-  .milestone h2 button { text-wrap: balance; }
-  .label { font-size: 11px; padding-top: 6px; }
-  p { font-size: 15px; }
+
+  h1 {
+    font-size: clamp(21px, 6.6vw, 25px);
+  }
+
+  .milestone h2 button {
+    text-wrap: balance;
+  }
+
+  .label {
+    font-size: 11px;
+    padding-top: 6px;
+  }
+
+  p {
+    font-size: 15px;
+  }
 }
+
 @media (max-width: 369px) {
-  .separator { display: none; }
-  .stack { display: block; }
+  .separator {
+    display: none;
+  }
+
+  .stack {
+    display: block;
+  }
 }
 </style>
